@@ -12,19 +12,16 @@
             <h1>AP CSA Flashcards</h1>
             <p>Practice Java, one card at a time.</p>
 
-            <p class="unit">Strings</p>
+            <p class="unit" id="unit">Strings</p>
             <p id="card-counter">Card 1 of 10</p>
 
-            <h2 id="question">What is the difference between == and .equals()?</h2>
+            <h2 id="question">
+                What is the difference between == and .equals()?
+            </h2>
 
-            <p id="answer" hidden>
-                == compares object references.
-                .equals() compares the characters in the Strings.
-            </p>
+            <p id="answer"></p>
 
-            <p id="hint" hidden>
-                Two different String objects can have the same text.
-            </p>
+            <p id="hint"></p>
 
             <div class="buttons">
                 <button type="button" onclick="showHint()">Show Hint</button>
@@ -32,10 +29,12 @@
             </div>
 
             <div class="buttons">
-                <button type="button" onclick="prevCard()">Previos Card</button>
+                <button type="button" onclick="prevCard()">Previous Card</button>
                 <button type="button" onclick="nextCard()">Next Card</button>
             </div>
         </section>
     </main>
+
+    <script src="script.js"></script>
 </body>
 </html>

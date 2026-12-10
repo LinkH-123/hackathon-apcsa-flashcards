@@ -72,25 +72,65 @@ const APCSA_DECK = [
 ];
 let currentCardIndex = 0;
 
+
+// Updates the webpage with the current flashcard.
+function updateCard(){
+    const currentCard = APCSA_DECK[currentCardIndex];
+
+    document.getElementById("question").textContent = currentCard.front;
+
+    document.querySelector(".unit").textContent = currentCard.unit;
+
+    document.getElementById("card-counter").textContent =
+        "Card " + (currentCardIndex + 1) + " of " + APCSA_DECK.length;
+
+    document.getElementById("answer").hidden = true;
+    document.getElementById("hint").hidden = true;
+}
+
 function nextCard(){
     if (currentCardIndex < APCSA_DECK.length - 1) {
         currentCardIndex++;
         updateCard();
     }
 }
+
 function prevCard(){
     if (currentCardIndex > 0) {
         currentCardIndex--;
         updateCard();
     }
 }
+
 function showHint(){
     const hintElement = document.getElementById("hint");
     const currentCard = APCSA_DECK[currentCardIndex];
+
     hintElement.textContent = currentCard.hint;
+    hintElement.hidden = false;
 }
+
 function flipCard(){
     const answerElement = document.getElementById("answer");
     const currentCard = APCSA_DECK[currentCardIndex];
+
     answerElement.textContent = currentCard.back;
+    answerElement.hidden = !answerElement.hidden;
 }
+
+function updateCard(){
+    const currentCard = APCSA_DECK[currentCardIndex];
+
+    document.getElementById("question").textContent = currentCard.front;
+
+    document.getElementById("unit").textContent = currentCard.unit;
+
+    document.getElementById("card-counter").textContent =
+        "Card " + (currentCardIndex + 1) + " of " + APCSA_DECK.length;
+
+    document.getElementById("answer").textContent = "";
+
+    document.getElementById("hint").textContent = "";
+}
+
+updateCard();
